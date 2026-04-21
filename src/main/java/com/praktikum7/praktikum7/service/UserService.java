@@ -16,16 +16,16 @@ public class UserService {
         this.UserRepository = UserRepository;
     }
 
-    public User addUser(User request){
+    public User addUser(User request) {
         request.setId(UUID.randomUUID().toString());
-        return  UserRepository.save(request);
+        return UserRepository.save(request);
     }
 
-    public List<User> getALLusers(){
+    public List<User> getALLusers() {
         return UserRepository.findAll();
     }
 
-    public User getUserByid(String id){
+    public User getUserByid(String id) {
         return UserRepository.findById(id).orElse(null);
     }
 
@@ -39,11 +39,8 @@ public class UserService {
         return null;
     }
 
-    public void deleteUser(String id)
-    {
+    public void deleteUser(String id) {
         UserRepository.deleteById(id);
     }
-
-
 
 }
